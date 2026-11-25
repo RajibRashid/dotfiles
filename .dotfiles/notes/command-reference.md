@@ -1,6 +1,6 @@
 # SysAdmin & Network Command Reference
 
-##  macOS
+## macOS
 
 ### System Defaults
 ```bash
@@ -45,7 +45,7 @@ brew uninstall <package-name>
 
 ---
 
-## 📁 File System, Sync & ACLs
+## File System, Sync & ACLs
 
 ### Search, Cleanup & Permissions
 ```bash
@@ -108,7 +108,7 @@ rclone --files-from=file_list.txt copyto /path/to/source /Volumes/ShareName/dest
 
 ---
 
-## 🛜 Networking & DNS
+## Networking & DNS
 
 ### Interfaces, Routing & IPv6
 ```bash
@@ -225,7 +225,7 @@ curl http://scrypted.routeflap.iot:11080/endpoint/@scrypted/webhook/public/47/29
 
 ---
 
-## 📦 TrueNAS, Containers & Process Monitoring
+## TrueNAS, Containers & Process Monitoring
 
 ### TrueNAS System & SMB
 ```bash
@@ -280,7 +280,7 @@ sudo -u orb orb summary | jq
 ps -efd | grep process_name
 pstree -laT
 pidstat -C dnsmasq 3
-sudo pidstat -u -d -p $(pgrep -d, qemu-system) 2
+pidstat -u -d -p $(pgrep -d, qemu-system) 2
 
 # cgroup and intel igpu utilization
 #
@@ -342,7 +342,7 @@ db.setting.find({ key: "teleport"})
 
 ---
 
-## 🐙 Git & GitHub Workflow
+## Git & GitHub Workflow
 
 ```bash
 # authentication & cloning
