@@ -130,6 +130,7 @@ ip -6 -o addr show dev br0 scope global permanent | awk '{print $4}'
 networksetup -listallnetworkservices
 networksetup -setv6off [networkservice]
 networksetup -setdnsservers "Wi-Fi" 127.0.0.1
+dscacheutil -flushcache
 ```
 
 ### Connections, Sockets & Bandwidth
@@ -200,6 +201,7 @@ dig -x 2607:f8b0:400a:80d::200e -6
 #
 curl -L https://test.nextdns.io
 curl https://ping.nextdns.io/
+sh -c "$(curl -s https://nextdns.io/diag)"
 ```
 
 ### HTTP, TLS & Webhooks
@@ -290,7 +292,7 @@ intel_gpu_top
 
 ---
 
-## ⚙️ UniFi Hardware & Network
+## UniFi Hardware & Network
 
 ### Switch & System Diagnostics
 ```bash
@@ -305,6 +307,9 @@ htop
 lldpcli
 cat /proc/net/arp
 bridge fdb show dev eth0
+lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT
+dmesg | grep -iE "sda|mmc|io error|ext4|squashfs"
+cat /proc/mdstat
 
 # switch port diagnostics and control
 #
@@ -338,6 +343,19 @@ strace -f -e execve -p $(pidof ubios-udapi-server) 2>&1 | grep -E 'arping|ndisc6
 mongo --port 27117
 use ace
 db.setting.find({ key: "teleport"})
+
+# for postgres database
+#
+psql -U postgres
+  \l      # list databases
+  \c <db> # connect
+  \dt     # list tables
+  \d <tb> # describe
+  \q      # quit 
+su postgres -s /bin/sh -c "psql -h /run/postgresql -p 5434 -d unifi-network"
+  \c unifi-network
+  \dt *.*vpn*
+  DELETE FROM config.vpn_server_user_record WHERE vpn_type = 'WIREGUARD_SERVER';
 ```
 
 ---
